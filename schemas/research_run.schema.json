@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:market-discovery-engine:research-run:0.1",
+  "title": "Research Run",
+  "description": "Identity, scope, lifecycle, and version trace for one Market Discovery research run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "research_run_id",
+    "schema_version",
+    "scenario_snapshot_id",
+    "research_scope",
+    "run_status",
+    "current_stage",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "research_run_id": {"type": "string", "minLength": 1, "description": "Unique Market Discovery research run identifier."},
+    "schema_version": {"type": "string", "description": "Version of this run contract."},
+    "scenario_snapshot_id": {"type": "string", "minLength": 1, "description": "Identifier of the Scenario Snapshot used by this run."},
+    "research_scope": {
+      "type": "object",
+      "description": "Scope of the market research.",
+      "additionalProperties": false,
+      "required": ["language"],
+      "properties": {
+        "language": {"type": "string", "description": "Language used for search and reading."},
+        "geography": {"type": "string", "description": "Geographic research scope."},
+        "market_type": {"type": "string", "description": "Market type in scope."},
+        "organization_scope": {"type": "string", "description": "Organizations in scope."},
+        "time_window": {"type": "string", "description": "Time period in scope."}
+      }
+    },
+    "run_status": {
+      "type": "string",
+      "description": "Lifecycle status of the run.",
+      "enum": ["CREATED", "ACTIVE", "PARTIAL", "COMPLETED", "FAILED"]
+    },
+    "current_stage": {
+      "type": "string",
+      "description": "Current stage of the frozen research process.",
+      "enum": [
+        "S00_CREATE_RUN",
+        "S01_SNAPSHOT",
+        "S02_BUILD_SEED",
+        "S03_BUILD_CLAIMS",
+        "S04_PLAN_RESEARCH",
+        "S05_EXECUTE_SEARCH",
+        "S06_COLLECT_SOURCES",
+        "S07_EXTRACT_EVIDENCE",
+        "S08_REVIEW_EVIDENCE",
+        "S09_EVALUATE_CLAIMS",
+        "S10_FIND_GAPS",
+        "S11_SYNTHESIZE",
+        "S12_EXPORT",
+        "S13_FINALIZE"
+      ]
+    },
+    "created_at": {"type": "string", "format": "date-time", "description": "Time the run was created."},
+    "updated_at": {"type": "string", "format": "date-time", "description": "Time the run was last updated."},
+    "completed_at": {"type": "string", "format": "date-time", "description": "Time the run completed."},
+    "seed_version": {"type": "string", "description": "Version of the research seed logic."},
+    "research_strategy_version": {"type": "string", "description": "Version of the research strategy."},
+    "evidence_rule_version": {"type": "string", "description": "Version of the evidence rules."},
+    "errors": {"type": "array", "items": {"type": "string"}, "description": "Run diagnostic messages."}
+  }
+}
