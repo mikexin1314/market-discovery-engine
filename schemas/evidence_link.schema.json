@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:market-discovery-engine:evidence-link:0.1",
+  "title": "Evidence Link",
+  "description": "The stated relationship between one evidence item and one claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_link_id",
+    "research_run_id",
+    "claim_id",
+    "evidence_id",
+    "relation",
+    "relevance_level",
+    "reasoning_note",
+    "independence_group",
+    "created_at"
+  ],
+  "properties": {
+    "evidence_link_id": {"type": "string", "minLength": 1, "description": "Unique link identifier."},
+    "research_run_id": {"type": "string", "minLength": 1, "description": "Research run identifier."},
+    "claim_id": {"type": "string", "minLength": 1, "description": "Identifier of the linked claim."},
+    "evidence_id": {"type": "string", "minLength": 1, "description": "Identifier of the linked evidence."},
+    "relation": {
+      "type": "string",
+      "description": "Whether this evidence supports, contradicts, or only contextualizes the claim.",
+      "enum": ["SUPPORTS", "CONTRADICTS", "CONTEXT_ONLY"]
+    },
+    "relevance_level": {
+      "type": "string",
+      "description": "Relevance of this evidence to this claim.",
+      "enum": ["EXACT", "STRONG", "MODERATE", "WEAK"]
+    },
+    "reasoning_note": {"type": "string", "minLength": 1, "description": "Brief reason for this relationship."},
+    "independence_group": {"type": "string", "minLength": 1, "description": "Group retained for later source independence checks."},
+    "created_at": {"type": "string", "format": "date-time", "description": "Time this link was created."}
+  }
+}

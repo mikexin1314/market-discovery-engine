@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:market-discovery-engine:claim:0.1",
+  "title": "Claim",
+  "description": "A single market claim, kept separate from its sources and evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claim_id",
+    "research_run_id",
+    "schema_version",
+    "claim_type",
+    "claim_statement",
+    "origin_type",
+    "claim_status"
+  ],
+  "properties": {
+    "claim_id": {"type": "string", "minLength": 1, "description": "Unique claim identifier."},
+    "research_run_id": {"type": "string", "minLength": 1, "description": "Research run identifier."},
+    "schema_version": {"type": "string", "description": "Version of this data contract."},
+    "claim_type": {
+      "type": "string",
+      "description": "Market assertion category.",
+      "enum": ["AUDIENCE", "WORKFLOW", "PAIN", "WORKAROUND", "SOLUTION", "FEATURE", "PRICING", "ADOPTION", "PAYMENT", "TRANSACTION", "COMMERCIAL_MARKET"]
+    },
+    "claim_statement": {"type": "string", "minLength": 1, "description": "One verifiable market assertion."},
+    "audience_refs": {
+      "type": "array",
+      "description": "Distinct audience references within the claim scope.",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "work_context": {"type": "string", "description": "Work context in scope."},
+    "geography": {"type": "string", "description": "Geographic scope."},
+    "language": {"type": "string", "description": "Language in scope."},
+    "market_type": {"type": "string", "description": "Market type in scope."},
+    "time_scope": {"type": "string", "description": "Time period in scope."},
+    "origin_type": {
+      "type": "string",
+      "description": "How the claim originated.",
+      "enum": ["SEED_HYPOTHESIS", "EVIDENCE_DERIVED", "HUMAN", "SYSTEM_RULE"]
+    },
+    "origin_reference_id": {"type": "string", "minLength": 1, "description": "Identifier of the originating item."},
+    "claim_status": {
+      "type": "string",
+      "description": "Current claim evaluation status.",
+      "enum": ["UNTESTED", "SIGNAL", "SUPPORTED", "CORROBORATED", "CONTRADICTED", "INSUFFICIENT"]
+    },
+    "status_reason": {"type": "string", "description": "Explanation of the current status."},
+    "evaluated_at": {"type": "string", "format": "date-time", "description": "Time of claim evaluation."},
+    "evaluation_rule_version": {"type": "string", "description": "Version of the evaluation rules used."}
+  }
+}

@@ -7,7 +7,7 @@ name = "market-discovery-engine"
 version = "0.0.0"
 description = "Evidence core for market discovery from AI scenarios"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["jsonschema[format]>=4.18"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

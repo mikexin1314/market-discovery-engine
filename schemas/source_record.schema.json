@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:market-discovery-engine:source-record:0.1",
+  "title": "Source Record",
+  "description": "An external source and its provenance, without claims about what it proves.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "research_run_id",
+    "schema_version",
+    "discovery_method",
+    "discovered_at",
+    "source_type",
+    "source_url",
+    "captured_at",
+    "source_status"
+  ],
+  "properties": {
+    "source_id": {"type": "string", "minLength": 1, "description": "Unique source identifier."},
+    "research_run_id": {"type": "string", "minLength": 1, "description": "Research run identifier."},
+    "schema_version": {"type": "string", "description": "Version of this data contract."},
+    "discovery_method": {
+      "type": "string",
+      "description": "How this source was discovered.",
+      "enum": ["SEARCH", "SOURCE_LINK", "HUMAN", "IMPORT", "OTHER"]
+    },
+    "discovered_at": {"type": "string", "format": "date-time", "description": "Time the source was discovered."},
+    "discovered_by_query_id": {"type": "string", "minLength": 1, "description": "Identifier of the discovery query."},
+    "source_type": {
+      "type": "string",
+      "description": "Kind of external source.",
+      "enum": ["OFFICIAL_PRODUCT", "OFFICIAL_DOCUMENTATION", "PRICING_PAGE", "CUSTOMER_CASE", "USER_REVIEW", "COMMUNITY_POST", "JOB_POSTING", "PROCUREMENT", "CONTRACT", "FINANCIAL_DISCLOSURE", "MARKETPLACE", "INDUSTRY_REPORT", "NEWS", "BLOG", "OTHER"]
+    },
+    "platform": {"type": "string", "description": "Platform hosting the source."},
+    "source_url": {"type": "string", "format": "uri", "description": "URL where the source was found."},
+    "canonical_url": {"type": "string", "format": "uri", "description": "Canonical URL, if known."},
+    "source_title": {"type": "string", "description": "Title of the source."},
+    "author": {"type": "string", "description": "Named author of the source."},
+    "organization": {"type": "string", "description": "Organization associated with the source."},
+    "published_at": {"type": "string", "format": "date-time", "description": "Source publication time, if known as a time point."},
+    "updated_at": {"type": "string", "format": "date-time", "description": "Source update time, if known as a time point."},
+    "captured_at": {"type": "string", "format": "date-time", "description": "Time the source was captured."},
+    "source_origin_id": {"type": "string", "minLength": 1, "description": "Identifier of the original source, if known."},
+    "evidence_cluster_id": {"type": "string", "minLength": 1, "description": "Identifier of a related evidence cluster."},
+    "content_hash": {"type": "string", "description": "Hash of captured content."},
+    "raw_content_ref": {"type": "string", "description": "Reference to retained raw content."},
+    "source_status": {
+      "type": "string",
+      "description": "Current source processing status.",
+      "enum": ["DISCOVERED", "FETCHED", "READ", "REJECTED", "INACCESSIBLE", "DUPLICATE", "ERROR"]
+    },
+    "rejection_reason": {"type": "string", "description": "Reason the source was rejected."}
+  }
+}

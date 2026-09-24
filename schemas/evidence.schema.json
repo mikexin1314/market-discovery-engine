@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:market-discovery-engine:evidence:0.1",
+  "title": "Evidence",
+  "description": "One atomic market fact grounded in a source.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "research_run_id",
+    "source_id",
+    "schema_version",
+    "evidence_type",
+    "excerpt",
+    "structured_fact",
+    "directness",
+    "authority_basis",
+    "audience_match",
+    "context_match",
+    "extracted_at",
+    "validation_status"
+  ],
+  "properties": {
+    "evidence_id": {"type": "string", "minLength": 1, "description": "Unique evidence identifier."},
+    "research_run_id": {"type": "string", "minLength": 1, "description": "Research run identifier."},
+    "source_id": {"type": "string", "minLength": 1, "description": "Identifier of the source containing this fact."},
+    "schema_version": {"type": "string", "description": "Version of this data contract."},
+    "evidence_type": {
+      "type": "string",
+      "description": "Kind of market fact extracted.",
+      "enum": ["AUDIENCE", "WORKFLOW", "PAIN", "WORKAROUND", "SOLUTION", "FEATURE", "PRICING", "ADOPTION", "PAYMENT", "TRANSACTION", "COMMERCIAL_CONTEXT"]
+    },
+    "excerpt": {"type": "string", "minLength": 1, "description": "Verbatim source excerpt grounding the fact."},
+    "surrounding_context": {"type": "string", "description": "Nearby source context."},
+    "content_location": {"type": "string", "description": "Location of the excerpt within the source."},
+    "structured_fact": {"type": "string", "minLength": 1, "description": "Atomic fact extracted from the excerpt."},
+    "subject_type": {
+      "type": "string",
+      "description": "Kind of subject described by the fact.",
+      "enum": ["PERSON", "ROLE", "TEAM", "COMPANY", "PRODUCT", "VENDOR", "GOVERNMENT", "MARKET", "OTHER"]
+    },
+    "subject_name": {"type": "string", "description": "Name of the subject."},
+    "subject_role": {"type": "string", "description": "Role of the subject in this fact."},
+    "audience_ref": {"type": "string", "description": "Audience reference relevant to the fact."},
+    "work_context": {"type": "string", "description": "Work context of the fact."},
+    "geography": {"type": "string", "description": "Geographic context of the fact."},
+    "event_time": {"type": "string", "description": "Event time as stated, including partial or natural-language dates."},
+    "scenario_relevance": {
+      "type": "string",
+      "description": "How closely the fact relates to the scenario.",
+      "enum": ["EXACT_FEATURE", "SOLUTION_MODULE", "PRODUCT", "CATEGORY", "ADJACENT"]
+    },
+    "directness": {
+      "type": "string",
+      "description": "Whether the fact directly addresses its subject.",
+      "enum": ["DIRECT", "INDIRECT"]
+    },
+    "authority_basis": {
+      "type": "string",
+      "description": "Basis for the source's authority on this fact.",
+      "enum": ["FIRST_PERSON_EXPERIENCE", "OFFICIAL_PRODUCT_SOURCE", "OFFICIAL_TRANSACTION_RECORD", "EMPLOYER_RECORD", "CUSTOMER_RECORD", "THIRD_PARTY_REPORT", "VENDOR_MARKETING", "MEDIA_REPORT", "COMMUNITY_DISCUSSION", "OTHER"]
+    },
+    "audience_match": {
+      "type": "string",
+      "description": "Match between the fact and the target audience.",
+      "enum": ["EXACT", "CLOSE", "PARTIAL", "UNKNOWN"]
+    },
+    "context_match": {
+      "type": "string",
+      "description": "Match between the fact and the target work context.",
+      "enum": ["EXACT", "CLOSE", "PARTIAL", "UNKNOWN"]
+    },
+    "source_origin_id": {"type": "string", "minLength": 1, "description": "Identifier of the original source, if known."},
+    "independence_group": {"type": "string", "description": "Group used to retain source independence information."},
+    "extracted_at": {"type": "string", "format": "date-time", "description": "Time the fact was extracted."},
+    "extraction_method": {
+      "type": "string",
+      "description": "Method used to extract the fact.",
+      "enum": ["MODEL", "HUMAN", "RULE", "IMPORT"]
+    },
+    "extraction_version": {"type": "string", "description": "Version of the extraction method."},
+    "validation_status": {
+      "type": "string",
+      "description": "Current validation state of the extracted fact.",
+      "enum": ["EXTRACTED", "VALIDATED", "REJECTED", "NEEDS_REVIEW"]
+    },
+    "validation_reason": {"type": "string", "description": "Reason for the validation state."},
+    "validated_at": {"type": "string", "format": "date-time", "description": "Time the fact was validated."}
+  },
+  "if": {
+    "properties": {
+      "evidence_type": {
+        "enum": ["SOLUTION", "FEATURE", "PRICING", "ADOPTION", "PAYMENT", "TRANSACTION"]
+      }
+    },
+    "required": ["evidence_type"]
+  },
+  "then": {"required": ["scenario_relevance"]}
+}
