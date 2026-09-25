@@ -1,9 +1,9 @@
-"""Pure evaluation of the five basic Claim types in Step 5B-1."""
+"""Pure evaluation of the core Claim types."""
 
 from typing import Any
 
 from market_discovery.evaluation.evidence_aggregation import summarize_claim_evidence
-from market_discovery.evaluation.gates import BASIC_GATES, HIGH_RISK_GATES
+from market_discovery.evaluation.gates import BASIC_GATES, HIGH_RISK_GATES, REMAINING_CORE_GATES
 
 
 class UnsupportedClaimTypeError(ValueError):
@@ -16,10 +16,58 @@ _SUPPORTED_REASONS = {
     "PRICING": "Validated pricing evidence from an official source satisfies the PRICING gate.",
     "ADOPTION": "Validated direct adoption evidence from an accepted source satisfies the ADOPTION gate.",
     "TRANSACTION": "Validated direct official transaction evidence satisfies the TRANSACTION gate.",
+    "SOLUTION": "Validated official solution or feature evidence satisfies the SOLUTION gate.",
 }
 
 
-_GATES = {**BASIC_GATES, **HIGH_RISK_GATES}
+_GATES = {**BASIC_GATES, **HIGH_RISK_GATES, **REMAINING_CORE_GATES}
+
+
+def _corroborating_result(
+    claim_type: str,
+    qualifying_ids: list[str],
+    summary: dict[str, Any],
+    evidence_by_id: dict[str, dict[str, Any]],
+    sources_by_id: dict[str, dict[str, Any]],
+    evidence_links: list[dict[str, Any]],
+) -> tuple[str, str]:
+    if not qualifying_ids:
+        return "SIGNAL", f"Validated supporting evidence exists, but none satisfies the {claim_type} gate."
+
+    qualifying_set = set(qualifying_ids)
+    groups = {
+        link["independence_group"]
+        for link in evidence_links
+        if link.get("claim_id") == summary["claim_id"]
+        and link.get("relation") == "SUPPORTS"
+        and link.get("evidence_id") in qualifying_set
+    }
+    origins = {
+        origin
+        for evidence_id in qualifying_ids
+        if (origin := sources_by_id[evidence_by_id[evidence_id]["source_id"]].get("source_origin_id"))
+    }
+    has_direct = any(
+        evidence_by_id[evidence_id].get("directness") == "DIRECT"
+        for evidence_id in qualifying_ids
+    )
+    validated_contradictions = set(summary["contradicting_evidence_ids"])
+    has_strong_contradiction = any(
+        link.get("claim_id") == summary["claim_id"]
+        and link.get("relation") == "CONTRADICTS"
+        and link.get("evidence_id") in validated_contradictions
+        and link.get("relevance_level") in {"EXACT", "STRONG"}
+        for link in evidence_links
+    )
+    counts = (
+        f"{len(qualifying_ids)} qualifying evidence item(s), {len(groups)} independent group(s), "
+        f"and {len(origins)} source origin(s)"
+    )
+    if len(qualifying_ids) >= 2 and len(groups) >= 2 and len(origins) >= 2 and has_direct and not has_strong_contradiction:
+        return "CORROBORATED", f"{counts} satisfy the {claim_type} corroboration conditions."
+    if has_strong_contradiction:
+        return "SUPPORTED", f"{counts} support the {claim_type} claim; strong relevant contradicting evidence prevents CORROBORATED."
+    return "SUPPORTED", f"{counts} support the {claim_type} claim but do not meet corroboration conditions."
 
 
 def _pain_result(
@@ -122,6 +170,11 @@ def evaluate_claim(
         sources_by_id = {item["source_id"]: item for item in sources}
         status, reason = _commercial_market_result(
             qualifying_ids, summary, evidence_by_id, sources_by_id, evidence_links
+        )
+    elif claim_type in {"AUDIENCE", "WORKFLOW"}:
+        sources_by_id = {item["source_id"]: item for item in sources}
+        status, reason = _corroborating_result(
+            claim_type, qualifying_ids, summary, evidence_by_id, sources_by_id, evidence_links
         )
     elif qualifying_ids:
         status = "SUPPORTED"

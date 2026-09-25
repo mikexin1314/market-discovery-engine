@@ -187,12 +187,9 @@ def test_no_links_remains_untested(case: dict) -> None:
     assert _evaluate(case, "CLM-FEATURE-001")["evaluated_status"] == "UNTESTED"
 
 
-@pytest.mark.parametrize(
-    "claim_type", ["AUDIENCE", "WORKFLOW", "SOLUTION"]
-)
-def test_unsupported_claim_types_raise_clearly(case: dict, claim_type: str) -> None:
+def test_unknown_claim_type_raises_clearly(case: dict) -> None:
     claim = _item(case["claims"], "claim_id", "CLM-FEATURE-001")
-    claim["claim_type"] = claim_type
+    claim["claim_type"] = "UNKNOWN_CLAIM_TYPE"
     with pytest.raises(UnsupportedClaimTypeError, match="not implemented in this evaluator version"):
         _evaluate(case, "CLM-FEATURE-001")
 

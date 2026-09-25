@@ -1,4 +1,4 @@
-"""Minimum evidence conditions for the five Step 5B-1 Claim types."""
+"""Evidence conditions for the supported Claim types."""
 
 from collections.abc import Callable
 from typing import Any
@@ -80,6 +80,43 @@ def _commercial_market(evidence: dict[str, Any]) -> bool:
     )
 
 
+def _audience(evidence: dict[str, Any]) -> bool:
+    return (
+        evidence.get("evidence_type") in {"AUDIENCE", "WORKFLOW"}
+        and evidence.get("audience_match") in {"EXACT", "CLOSE"}
+        and evidence.get("context_match") in {"EXACT", "CLOSE"}
+        and evidence.get("authority_basis")
+        in {
+            "FIRST_PERSON_EXPERIENCE", "EMPLOYER_RECORD", "CUSTOMER_RECORD",
+            "COMMUNITY_DISCUSSION", "OFFICIAL_PRODUCT_SOURCE",
+        }
+    )
+
+
+def _workflow(evidence: dict[str, Any]) -> bool:
+    return (
+        evidence.get("evidence_type") == "WORKFLOW"
+        and evidence.get("directness") == "DIRECT"
+        and evidence.get("audience_match") in {"EXACT", "CLOSE"}
+        and evidence.get("context_match") in {"EXACT", "CLOSE"}
+        and evidence.get("authority_basis")
+        in {
+            "FIRST_PERSON_EXPERIENCE", "EMPLOYER_RECORD", "CUSTOMER_RECORD",
+            "COMMUNITY_DISCUSSION",
+        }
+    )
+
+
+def _solution(evidence: dict[str, Any]) -> bool:
+    return (
+        evidence.get("evidence_type") in {"SOLUTION", "FEATURE"}
+        and evidence.get("authority_basis")
+        in {"OFFICIAL_PRODUCT_SOURCE", "OFFICIAL_TRANSACTION_RECORD"}
+        and evidence.get("scenario_relevance")
+        in {"EXACT_FEATURE", "SOLUTION_MODULE", "PRODUCT"}
+    )
+
+
 BASIC_GATES: dict[str, EvidenceGate] = {
     "WORKAROUND": _workaround,
     "FEATURE": _feature,
@@ -93,4 +130,11 @@ HIGH_RISK_GATES: dict[str, EvidenceGate] = {
     "PAIN": _pain,
     "PAYMENT": _exact_direct_payment,
     "COMMERCIAL_MARKET": _commercial_market,
+}
+
+
+REMAINING_CORE_GATES: dict[str, EvidenceGate] = {
+    "AUDIENCE": _audience,
+    "WORKFLOW": _workflow,
+    "SOLUTION": _solution,
 }
