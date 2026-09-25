@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:market-discovery-engine:market-research-seed:0.1",
+  "title": "Market Research Seed",
+  "description": "Initial research hypotheses and questions derived from one Scenario Snapshot; not market evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "seed_id", "research_run_id", "scenario_snapshot_id", "schema_version", "seed_version",
+    "created_at", "research_objective", "audience_hypotheses", "pain_hypotheses",
+    "workaround_hypotheses", "solution_category_hypotheses", "research_questions"
+  ],
+  "properties": {
+    "seed_id": {"type": "string", "minLength": 1, "description": "Unique seed identifier."},
+    "research_run_id": {"type": "string", "minLength": 1, "description": "Research run identifier."},
+    "scenario_snapshot_id": {"type": "string", "minLength": 1, "description": "Scenario Snapshot identifier."},
+    "schema_version": {"type": "string", "description": "Version of this data contract."},
+    "seed_version": {"type": "string", "description": "Version of the seed content."},
+    "created_at": {"type": "string", "format": "date-time", "description": "Time this seed was created."},
+    "research_objective": {"type": "string", "minLength": 1, "description": "Purpose of the initial research."},
+    "audience_hypotheses": {
+      "type": "array", "minItems": 1, "description": "Hypotheses about target participants.",
+      "items": {"$ref": "#/$defs/audience_hypothesis"}
+    },
+    "pain_hypotheses": {
+      "type": "array", "minItems": 1, "description": "Hypotheses about work-related pain.",
+      "items": {"$ref": "#/$defs/pain_hypothesis"}
+    },
+    "workaround_hypotheses": {
+      "type": "array", "description": "Possible current workarounds; may be empty.",
+      "items": {"$ref": "#/$defs/workaround_hypothesis"}
+    },
+    "solution_category_hypotheses": {
+      "type": "array", "description": "Possible solution categories; may be empty.",
+      "items": {"$ref": "#/$defs/solution_category_hypothesis"}
+    },
+    "research_questions": {
+      "type": "array", "minItems": 1, "description": "Questions to investigate the hypotheses.",
+      "items": {"$ref": "#/$defs/research_question"}
+    },
+    "scope_summary": {"type": "string", "description": "Short summary of research scope."},
+    "notes": {"type": "string", "description": "Additional seed notes."}
+  },
+  "$defs": {
+    "hypothesis_origin": {
+      "type": "string", "enum": ["MODEL_GENERATED", "EVIDENCE_DERIVED", "HUMAN"]
+    },
+    "hypothesis_status": {
+      "type": "string", "enum": ["HYPOTHESIS", "PROMOTED_TO_CLAIM", "DEFERRED", "REJECTED"]
+    },
+    "audience_hypothesis_ids": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "audience_hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["audience_hypothesis_id", "label", "work_context", "relevance_reason", "origin", "status"],
+      "properties": {
+        "audience_hypothesis_id": {"type": "string", "minLength": 1, "description": "Audience hypothesis identifier."},
+        "label": {"type": "string", "minLength": 1, "description": "Proposed audience label."},
+        "work_context": {"type": "string", "minLength": 1, "description": "Work setting for this audience."},
+        "relevance_reason": {"type": "string", "minLength": 1, "description": "Why this audience may matter."},
+        "origin": {"$ref": "#/$defs/hypothesis_origin", "description": "Origin of the hypothesis."},
+        "status": {"$ref": "#/$defs/hypothesis_status", "description": "Hypothesis lifecycle state."},
+        "operator": {"type": "string", "description": "Possible work operator."},
+        "beneficiary": {"type": "string", "description": "Possible beneficiary."},
+        "manager": {"type": "string", "description": "Possible manager."},
+        "buyer": {"type": "string", "description": "Possible buyer."},
+        "budget_owner": {"type": "string", "description": "Possible budget owner."},
+        "organization_type": {"type": "string", "description": "Possible organization type."}
+      }
+    },
+    "pain_hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pain_hypothesis_id", "audience_hypothesis_ids", "pain_statement", "work_context", "pain_type", "origin", "status"],
+      "properties": {
+        "pain_hypothesis_id": {"type": "string", "minLength": 1, "description": "Pain hypothesis identifier."},
+        "audience_hypothesis_ids": {"$ref": "#/$defs/audience_hypothesis_ids", "description": "Related audience hypothesis identifiers."},
+        "pain_statement": {"type": "string", "minLength": 1, "description": "Proposed work-related pain."},
+        "work_context": {"type": "string", "minLength": 1, "description": "Work setting for the proposed pain."},
+        "pain_type": {
+          "type": "string", "description": "Category of proposed pain.",
+          "enum": ["TIME_COST", "LABOR_COST", "ERROR", "QUALITY", "CONSISTENCY", "PROCESS_FRICTION", "COGNITIVE_LOAD", "RESPONSE_DELAY", "RISK", "OTHER"]
+        },
+        "origin": {"$ref": "#/$defs/hypothesis_origin", "description": "Origin of the hypothesis."},
+        "status": {"$ref": "#/$defs/hypothesis_status", "description": "Hypothesis lifecycle state."},
+        "expected_consequence": {"type": "string", "description": "Possible consequence if the pain exists."}
+      }
+    },
+    "workaround_hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["workaround_hypothesis_id", "audience_hypothesis_ids", "description", "workaround_type", "work_context", "origin", "status"],
+      "properties": {
+        "workaround_hypothesis_id": {"type": "string", "minLength": 1, "description": "Workaround hypothesis identifier."},
+        "audience_hypothesis_ids": {"$ref": "#/$defs/audience_hypothesis_ids", "description": "Related audience hypothesis identifiers."},
+        "description": {"type": "string", "minLength": 1, "description": "Proposed workaround."},
+        "workaround_type": {
+          "type": "string", "description": "Kind of proposed workaround.",
+          "enum": ["MANUAL", "TEMPLATE", "SPREADSHEET", "SCRIPT", "RULE_AUTOMATION", "GENERAL_LLM", "EXISTING_SOFTWARE", "OUTSOURCING", "ADDITIONAL_STAFF", "IGNORE", "OTHER"]
+        },
+        "work_context": {"type": "string", "minLength": 1, "description": "Work setting for the workaround."},
+        "origin": {"$ref": "#/$defs/hypothesis_origin", "description": "Origin of the hypothesis."},
+        "status": {"$ref": "#/$defs/hypothesis_status", "description": "Hypothesis lifecycle state."},
+        "expected_cost": {"type": "string", "description": "Possible cost of the workaround."}
+      }
+    },
+    "solution_category_hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["solution_category_hypothesis_id", "category_name", "description", "scenario_coverage_hypothesis", "origin", "status"],
+      "properties": {
+        "solution_category_hypothesis_id": {"type": "string", "minLength": 1, "description": "Solution category hypothesis identifier."},
+        "category_name": {"type": "string", "minLength": 1, "description": "Proposed solution category."},
+        "description": {"type": "string", "minLength": 1, "description": "Description of the proposed category."},
+        "scenario_coverage_hypothesis": {"type": "string", "minLength": 1, "description": "How the category might cover the scenario."},
+        "origin": {"$ref": "#/$defs/hypothesis_origin", "description": "Origin of the hypothesis."},
+        "status": {"$ref": "#/$defs/hypothesis_status", "description": "Hypothesis lifecycle state."},
+        "target_audience_refs": {
+          "type": "array", "uniqueItems": true, "description": "Possible target audience references.",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "research_question": {
+      "type": "object", "additionalProperties": false,
+      "required": ["research_question_id", "question", "target_hypothesis_refs", "evidence_needed"],
+      "properties": {
+        "research_question_id": {"type": "string", "minLength": 1, "description": "Research question identifier."},
+        "question": {"type": "string", "minLength": 1, "description": "Question to investigate."},
+        "target_hypothesis_refs": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "description": "Hypothesis identifiers addressed by this question.",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "evidence_needed": {"type": "string", "minLength": 1, "description": "Evidence sought to answer the question."},
+        "notes": {"type": "string", "description": "Additional question notes."}
+      }
+    }
+  }
+}

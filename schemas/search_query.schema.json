@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:market-discovery-engine:search-query:0.1",
+  "title": "Search Query",
+  "description": "A planned or executed search expression for a Research Task; not market evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query_id", "research_run_id", "research_task_id", "claim_id", "schema_version",
+    "query_text", "query_intent", "target_source_types", "language", "query_origin",
+    "query_status", "created_at"
+  ],
+  "properties": {
+    "query_id": {"type": "string", "minLength": 1, "description": "Unique query identifier."},
+    "research_run_id": {"type": "string", "minLength": 1, "description": "Research run identifier."},
+    "research_task_id": {"type": "string", "minLength": 1, "description": "Research task containing this query."},
+    "claim_id": {"type": "string", "minLength": 1, "description": "Claim the query helps investigate."},
+    "schema_version": {"type": "string", "description": "Version of this data contract."},
+    "query_text": {"type": "string", "minLength": 1, "description": "Expression to search for."},
+    "query_intent": {
+      "type": "string", "description": "Research purpose of the query.",
+      "enum": ["VOCABULARY_DISCOVERY", "FIND_AUDIENCE_WORKFLOW", "FIND_DIRECT_WORKFLOW", "FIND_USER_COMPLAINT", "FIND_TIME_COST", "FIND_MANUAL_WORKAROUND", "FIND_SOLUTION_CATEGORY", "FIND_EXACT_FEATURE", "FIND_PRICING", "FIND_ADOPTION", "FIND_PAID_CUSTOMER", "FIND_PROCUREMENT", "FIND_TRANSACTION", "FIND_COMMERCIAL_SIGNAL", "FIND_CONTRADICTION"]
+    },
+    "target_source_types": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "description": "Types of external sources sought by the query.",
+      "items": {
+        "type": "string",
+        "enum": ["OFFICIAL_PRODUCT", "OFFICIAL_DOCUMENTATION", "PRICING_PAGE", "CUSTOMER_CASE", "USER_REVIEW", "COMMUNITY_POST", "JOB_POSTING", "PROCUREMENT", "CONTRACT", "FINANCIAL_DISCLOSURE", "MARKETPLACE", "INDUSTRY_REPORT", "NEWS", "BLOG", "OTHER"]
+      }
+    },
+    "language": {"type": "string", "minLength": 1, "description": "Language used for the query."},
+    "query_origin": {
+      "type": "string", "description": "How the query was created.",
+      "enum": ["MODEL_GENERATED", "EVIDENCE_DERIVED", "HUMAN", "TEMPLATE"]
+    },
+    "query_status": {
+      "type": "string", "description": "Current query lifecycle state.",
+      "enum": ["PLANNED", "EXECUTED", "NO_RESULTS", "RESULTS_FOUND", "ERROR", "SKIPPED"]
+    },
+    "created_at": {"type": "string", "format": "date-time", "description": "Time this query was created."},
+    "geography": {"type": "string", "description": "Geographic search context."},
+    "audience_context": {"type": "string", "description": "Audience search context."},
+    "work_context": {"type": "string", "description": "Work search context."},
+    "product_context": {"type": "string", "description": "Product search context."},
+    "origin_reference_id": {"type": "string", "minLength": 1, "description": "Identifier of an originating item."},
+    "executed_at": {"type": "string", "format": "date-time", "description": "Time this query was executed."}
+  }
+}
