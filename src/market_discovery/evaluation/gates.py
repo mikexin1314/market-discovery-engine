@@ -52,10 +52,45 @@ def _transaction(evidence: dict[str, Any]) -> bool:
     )
 
 
+def _pain(evidence: dict[str, Any]) -> bool:
+    return (
+        evidence.get("evidence_type") in {"PAIN", "WORKFLOW"}
+        and evidence.get("audience_match") in {"EXACT", "CLOSE"}
+        and evidence.get("context_match") in {"EXACT", "CLOSE"}
+    )
+
+
+def _exact_direct_payment(evidence: dict[str, Any]) -> bool:
+    return (
+        evidence.get("evidence_type") in {"PAYMENT", "TRANSACTION"}
+        and evidence.get("directness") == "DIRECT"
+        and evidence.get("scenario_relevance") == "EXACT_FEATURE"
+        and evidence.get("authority_basis")
+        in {"OFFICIAL_TRANSACTION_RECORD", "CUSTOMER_RECORD", "FIRST_PERSON_EXPERIENCE"}
+    )
+
+
+def _commercial_market(evidence: dict[str, Any]) -> bool:
+    name = evidence.get("subject_name")
+    return (
+        _exact_direct_payment(evidence)
+        and evidence.get("subject_type") in {"COMPANY", "GOVERNMENT"}
+        and isinstance(name, str)
+        and bool(name.strip())
+    )
+
+
 BASIC_GATES: dict[str, EvidenceGate] = {
     "WORKAROUND": _workaround,
     "FEATURE": _feature,
     "PRICING": _pricing,
     "ADOPTION": _adoption,
     "TRANSACTION": _transaction,
+}
+
+
+HIGH_RISK_GATES: dict[str, EvidenceGate] = {
+    "PAIN": _pain,
+    "PAYMENT": _exact_direct_payment,
+    "COMMERCIAL_MARKET": _commercial_market,
 }

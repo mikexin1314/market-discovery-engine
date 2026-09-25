@@ -188,7 +188,7 @@ def test_no_links_remains_untested(case: dict) -> None:
 
 
 @pytest.mark.parametrize(
-    "claim_type", ["PAIN", "PAYMENT", "COMMERCIAL_MARKET", "AUDIENCE", "WORKFLOW", "SOLUTION"]
+    "claim_type", ["AUDIENCE", "WORKFLOW", "SOLUTION"]
 )
 def test_unsupported_claim_types_raise_clearly(case: dict, claim_type: str) -> None:
     claim = _item(case["claims"], "claim_id", "CLM-FEATURE-001")
