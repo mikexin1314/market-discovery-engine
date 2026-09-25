@@ -1,0 +1,44 @@
+{
+  "scenario_snapshot_id": "snapshot-golden-001",
+  "schema_version": "0.1",
+  "captured_at": "2026-01-15T10:00:00Z",
+  "source_domain": "客服",
+  "source_task_map_run_id": "fixture-task-map-run",
+  "source_capability_run_id": "fixture-capability-run",
+  "source_scenario_run_id": "fixture-scenario-run",
+  "source_file": "synthetic-fixture/ai_scenarios.json",
+  "scenario_id": "fixture-scenario-001",
+  "run_id": "fixture-scenario-run",
+  "atomic_task_id": "fixture-atomic-task-001",
+  "role": "客服专员",
+  "trigger_context": "客户通过聊天渠道进行了多轮问题描述，客服准备建立受理记录。",
+  "goal": "形成准确、结构化的客户诉求摘要。",
+  "work_task": "提取客户诉求并形成受理摘要。",
+  "input": [
+    "客户多轮聊天记录",
+    "当前工单上下文"
+  ],
+  "work_actions": [
+    "阅读客户对话",
+    "识别核心诉求",
+    "提取关键事实",
+    "整理受理摘要"
+  ],
+  "ai_intervention": "AI读取客户多轮对话，提取核心诉求和关键事实，并生成受理摘要草稿。",
+  "ai_capabilities": [
+    "读取",
+    "分析",
+    "生成"
+  ],
+  "output": [
+    "客户诉求摘要"
+  ],
+  "human_review": "客服核对事实、遗漏信息和表达准确性。",
+  "source_node_path": [
+    "客服",
+    "接收与分流客户请求",
+    "提取客户诉求并形成受理摘要"
+  ],
+  "prompt_version": "fixture-v0.1",
+  "validation_status": "VALID"
+}

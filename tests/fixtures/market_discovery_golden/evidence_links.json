@@ -1,0 +1,200 @@
+[
+  {
+    "evidence_link_id": "LNK-001",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-PAIN-001",
+    "evidence_id": "EVD-001",
+    "relation": "SUPPORTS",
+    "relevance_level": "STRONG",
+    "reasoning_note": "The practitioner describes the time cost of manual rereading and case notes.",
+    "independence_group": "IG-PAIN-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-002",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-PAIN-001",
+    "evidence_id": "EVD-002",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "An independent practitioner directly reports the same summary time cost.",
+    "independence_group": "IG-PAIN-002",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-003",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-WORKAROUND-001",
+    "evidence_id": "EVD-001",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "The practitioner describes manual rereading and case-note writing.",
+    "independence_group": "IG-PAIN-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-004",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-WORKAROUND-001",
+    "evidence_id": "EVD-010",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "The team continues writing critical case notes manually.",
+    "independence_group": "IG-LIMIT-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-005",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-FEATURE-001",
+    "evidence_id": "EVD-003",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "The official product page names automatic conversation summaries.",
+    "independence_group": "IG-FEATURE-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-006",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-PRICING-001",
+    "evidence_id": "EVD-004",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "The official page states a monthly per-agent offer.",
+    "independence_group": "IG-PRICING-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-007",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-PAYMENT-001",
+    "evidence_id": "EVD-004",
+    "relation": "CONTEXT_ONLY",
+    "relevance_level": "MODERATE",
+    "reasoning_note": "Public pricing proves an offer, not that a buyer paid.",
+    "independence_group": "IG-PRICING-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-008",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-ADOPTION-001",
+    "evidence_id": "EVD-005",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "The case describes deployment across the support team.",
+    "independence_group": "IG-ADOPTION-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-009",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-PAYMENT-001",
+    "evidence_id": "EVD-005",
+    "relation": "CONTEXT_ONLY",
+    "relevance_level": "MODERATE",
+    "reasoning_note": "Deployment alone does not establish payment.",
+    "independence_group": "IG-ADOPTION-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-010",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-TRANSACTION-001",
+    "evidence_id": "EVD-006",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "The procurement record identifies one paid AI-module transaction.",
+    "independence_group": "IG-TXN-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-011",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-PAYMENT-001",
+    "evidence_id": "EVD-006",
+    "relation": "SUPPORTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "The paid contract explicitly includes the exact summary feature.",
+    "independence_group": "IG-TXN-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-012",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-TRANSACTION-001",
+    "evidence_id": "EVD-007",
+    "relation": "SUPPORTS",
+    "relevance_level": "STRONG",
+    "reasoning_note": "The report repeats the same transaction and is not independent.",
+    "independence_group": "IG-TXN-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-013",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-PAYMENT-001",
+    "evidence_id": "EVD-008",
+    "relation": "CONTEXT_ONLY",
+    "relevance_level": "WEAK",
+    "reasoning_note": "A category-level CRM purchase does not prove payment for the exact conversation-summary feature.",
+    "independence_group": "IG-TXN-002",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-014",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-COMMERCIAL-001",
+    "evidence_id": "EVD-006",
+    "relation": "CONTEXT_ONLY",
+    "relevance_level": "MODERATE",
+    "reasoning_note": "One identifiable transaction does not establish a repeated multi-buyer commercial market.",
+    "independence_group": "IG-TXN-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-015",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-COMMERCIAL-001",
+    "evidence_id": "EVD-007",
+    "relation": "CONTEXT_ONLY",
+    "relevance_level": "WEAK",
+    "reasoning_note": "A repost of the same transaction adds no independent buyer.",
+    "independence_group": "IG-TXN-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-016",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-COMMERCIAL-001",
+    "evidence_id": "EVD-008",
+    "relation": "CONTEXT_ONLY",
+    "relevance_level": "WEAK",
+    "reasoning_note": "A category-level CRM purchase does not establish a repeated market for the exact summary feature.",
+    "independence_group": "IG-TXN-002",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-017",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-WORKFLOW-002",
+    "evidence_id": "EVD-009",
+    "relation": "CONTRADICTS",
+    "relevance_level": "STRONG",
+    "reasoning_note": "The team reports automatic summaries were insufficient for critical cases.",
+    "independence_group": "IG-LIMIT-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  },
+  {
+    "evidence_link_id": "LNK-018",
+    "research_run_id": "golden-run-001",
+    "claim_id": "CLM-WORKFLOW-002",
+    "evidence_id": "EVD-010",
+    "relation": "CONTRADICTS",
+    "relevance_level": "EXACT",
+    "reasoning_note": "Continued manual case notes contradict elimination of that work.",
+    "independence_group": "IG-LIMIT-001",
+    "created_at": "2026-01-15T10:20:00Z"
+  }
+]

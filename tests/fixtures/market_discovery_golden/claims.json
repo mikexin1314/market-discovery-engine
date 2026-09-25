@@ -1,0 +1,86 @@
+[
+  {
+    "claim_id": "CLM-PAIN-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "PAIN",
+    "claim_statement": "B2B customer support agents handling complex multi-turn conversations incur meaningful time cost when manually rereading conversation history and writing case summaries.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED",
+    "audience_refs": [
+      "AUD-SUPPORT-001"
+    ]
+  },
+  {
+    "claim_id": "CLM-WORKAROUND-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "WORKAROUND",
+    "claim_statement": "Some customer support teams manually reread conversation history and write case notes after complex customer interactions.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  },
+  {
+    "claim_id": "CLM-FEATURE-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "FEATURE",
+    "claim_statement": "A commercial customer-support software product provides automatic customer-conversation summarization.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  },
+  {
+    "claim_id": "CLM-PRICING-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "PRICING",
+    "claim_statement": "A commercial plan containing AI support functionality is publicly offered at a stated per-agent monthly price.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  },
+  {
+    "claim_id": "CLM-ADOPTION-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "ADOPTION",
+    "claim_statement": "A real organization has deployed the synthetic customer-support product across its support team.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  },
+  {
+    "claim_id": "CLM-PAYMENT-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "PAYMENT",
+    "claim_statement": "A buyer has paid for a commercial customer-support solution that explicitly includes automatic conversation summarization.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  },
+  {
+    "claim_id": "CLM-TRANSACTION-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "TRANSACTION",
+    "claim_statement": "A buyer completed an identifiable paid transaction for a customer-support AI module.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  },
+  {
+    "claim_id": "CLM-COMMERCIAL-001",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "COMMERCIAL_MARKET",
+    "claim_statement": "Automatic customer-conversation summarization has a repeated, multi-buyer commercial market.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  },
+  {
+    "claim_id": "CLM-WORKFLOW-002",
+    "research_run_id": "golden-run-001",
+    "schema_version": "0.1",
+    "claim_type": "WORKFLOW",
+    "claim_statement": "Automatic conversation summarization has eliminated the need for manual case-summary work in the target support workflow.",
+    "origin_type": "SEED_HYPOTHESIS",
+    "claim_status": "UNTESTED"
+  }
+]
